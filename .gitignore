@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------
+# Paceline Bank .gitignore
+# Commit the rules (CLAUDE.md, .claude/settings.json, .claude/agents/,
+# harness/). Never commit secrets, local data or generated files.
+# ---------------------------------------------------------------
+
+# --- Secrets and local configuration --------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Claude Code and sandbox: personal/local files only --------
+# (settings.json and agents/ ARE committed: they are part of the harness)
+.claude/settings.local.json
+CLAUDE.local.md
+.sbx/
+
+# --- Local database and generated data ------------------------
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+statements/          # generated PDF statements
+
+# --- Python ---------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Node / frontend ------------------------------------------
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+playwright-report/
+test-results/
+
+# --- Logs -----------------------------------------------------
+*.log
+logs/
+
+# --- Editors and operating systems ----------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
